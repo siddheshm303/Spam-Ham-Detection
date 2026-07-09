@@ -30,7 +30,7 @@ To check out this project in action I've deployed it on heroku
 #### Steps
 - Make a virtual environment using "conda create -n envname python=3.6 pip"
 - source activate envname (for mac/linux) | activate envname (for windows)
-- Download or clone this repo by [git clone https://github.com/aditya98ak/spam-ham-web-app.git](https://github.com/aditya98ak/spam-ham-web-app.git)
+- Download or clone this repo by [git clone https://github.com/siddheshm303/Spam-Ham-Detection.git](https://github.com/siddheshm303/Spam-Ham-Detection.git)
 - pip install -r requirements.txt
 - Run the app using python manage.py runserver
 
