@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1 class="hero-title">Spam or Ham?</h1>
+<p class="hero-subtitle">Paste your message below to check if it's spam or legitimate.</p>
+
+<div class="card-panel">
+    <div class="info-grid">
+        <div class="info-chip spam-chip">
+            <div class="label">Spam</div>
+            <p>Unwanted, unsolicited messages</p>
+        </div>
+        <div class="info-chip ham-chip">
+            <div class="label">Ham</div>
+            <p>Legitimate, wanted messages</p>
+        </div>
+    </div>
+
+    <div class="example-box">
+        Example: "Your loan is approved. Verify at www.example.com"
+    </div>
+
+    <form method="post">
+        <label for="message" class="sr-only">Message to analyze</label>
+        <textarea
+            id="message"
+            class="message-input"
+            name="message"
+            placeholder="Paste your message here…"
+            required
+        >{% if original_message %}{{ original_message }}{% endif %}</textarea>
+        <button type="submit" class="btn-analyze" onclick="setTimeout(scrollToResult, 300)">
+            Analyze
+        </button>
+        {% csrf_token %}
+    </form>
+</div>
+
+{% if result %}
+<div class="card-panel result-section" id="result-section">
+    <h2>Analysis Result</h2>
+
+    <div class="result-classification">
+        {% if result_class == 'spam' %}
+            <div class="result-badge spam">{{ result }}</div>
+        {% else %}
+            <div class="result-badge ham">{{ result }}</div>
+        {% endif %}
+    </div>
+
+    <div class="message-display">
+        <div class="message-label">Your message:</div>
+        <div class="message-preview">"{{ original_message }}"</div>
+    </div>
+
+    <div class="confidence-section">
+        <div class="confidence-info">
+            <div class="confidence-header">
+                <span class="label">Confidence Score</span>
+                <span class="percentage">{{ accuracy|floatformat:0 }}%</span>
+            </div>
+            <div class="confidence-bar">
+                {% if result_class == 'spam' %}
+                    <div class="confidence-fill spam" style="width: {{ accuracy }}%;"></div>
+                {% else %}
+                    <div class="confidence-fill ham" style="width: {{ accuracy }}%;"></div>
+                {% endif %}
+            </div>
+            <p class="confidence-explanation">
+                This score shows how confident the model is in its classification. A higher percentage means the model is more certain about the result.
+            </p>
+        </div>
+    </div>
+
+    <div class="explanation-section">
+        <h3>Why?</h3>
+        <p class="explanation-text">{{ explanation }}</p>
+    </div>
+
+    {% if spam_indicators %}
+    <div class="indicators-section">
+        <h3>Detected Keywords</h3>
+        <div class="indicator-tags">
+            {% for indicator in spam_indicators %}
+                <span class="indicator-tag">{{ indicator }}</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="info-box">
+        <strong>How it works:</strong> This classifier uses a Naive Bayes algorithm trained on thousands of spam and legitimate messages. It analyzes word patterns, frequency, and structure to make its prediction.
+    </div>
+
+    <script>scrollToResult();</script>
+</div>
+{% endif %}
+
+{% endblock %}

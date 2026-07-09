@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SpamHam — Message Classifier{% endblock %}</title>
+    {% include "base/css.html" %}
+    {% block base_head %}{% endblock %}
+    <script>
+        function scrollToResult() {
+            var el = document.getElementById('result-section');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    </script>
+</head>
+<body>
+{% include "base/navbar.html" %}
+<div class="container app-container">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>
