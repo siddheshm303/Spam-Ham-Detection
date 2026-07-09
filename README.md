@@ -40,5 +40,5 @@ To check out this project in action I've deployed it on heroku
 - Model will self-learn from the reported data
 
 Made with :heart: by
-**Aditya Kaushik**  - [linkedin.com/adityakaushik001](https://www.linkedin.com/in/adityakaushik01/)
+**Siddhesh Mulik**  - [LinkedIn](https://www.linkedin.com/in/siddhesh-mulik/)
 
